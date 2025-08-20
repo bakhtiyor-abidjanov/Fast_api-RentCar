@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ car.title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .car-detail { max-width: 600px; margin: auto; }
+        img { width: 100%; border-radius: 10px; }
+        .price { font-weight: bold; color: red; }
+    </style>
+</head>
+<body>
+    <div class="car-detail">
+        <h1>{{ car.title }}</h1>
+        <img src="{{ car.image }}" alt="{{ car.title }}">
+        <p><b>Залог:</b> {{ car.zalog }} UZS</p>
+        <p><b>Цена за сутки:</b> {{ car.kuniga_narx }} UZS</p>
+        <p><b>Лимит км:</b> {{ car.kuniga_km }} км</p>
+        <p><b>Кондиционер:</b> {{ "Да" if car.ac else "Нет" }}</p>
+        <p><b>Количество мест:</b> {{ car.seats }}</p>
+        {% if car.description %}
+        <p><b>Описание:</b> {{ car.description }}</p>
+        {% endif %}
+        <a href="/">Назад</a>
+    </div>
+</body>
+</html>
